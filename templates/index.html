@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>QuickCare AI</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container">
+    <h1>QuickCare AI</h1>
+    <p>Fast predictions for everyday health.</p>
+
+    <div class="card">
+        <h2>Disease Prediction</h2>
+        <form action="/predict_disease" method="POST">
+            Fever (1/0): <input type="number" name="fever" required><br>
+            Headache (1/0): <input type="number" name="headache" required><br>
+            Cough (1/0): <input type="number" name="cough" required><br>
+            <button type="submit">Predict Disease</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>Diabetes Prediction</h2>
+        <form action="/predict_diabetes" method="POST">
+            Age: <input type="number" name="age" required><br>
+            Glucose: <input type="number" name="glucose" required><br>
+            BMI: <input type="number" step="0.1" name="bmi" required><br>
+            <button type="submit">Predict Diabetes</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>Heart Prediction</h2>
+        <form action="/predict_heart" method="POST">
+            Age: <input type="number" name="age" required><br>
+            BP: <input type="number" name="bp" required><br>
+            Cholesterol: <input type="number" name="cholesterol" required><br>
+            <button type="submit">Predict Heart Risk</button>
+        </form>
+    </div>
+
+    {% if error %}
+    <div class="error">
+        <h2>Error</h2>
+        <p>{{ error }}</p>
+    </div>
+    {% endif %}
+
+    {% if prediction %}
+    <div class="result">
+        <h2>Prediction: {{ prediction }}</h2>
+        <p>{{ advice }}</p>
+    </div>
+    {% endif %}
+</div>
+</body>
+</html>
